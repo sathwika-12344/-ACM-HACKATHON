@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Professional Nutrition Label Generator - Create custom nutrition labels instantly">
+  <title>Dashboard - Nutrition Label Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #f5f5f5 0%, #e8f5e9 100%);
+      padding: 20px;
+    }
+
+    .navbar {
+      background: white;
+      padding: 16px 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      margin-bottom: 40px;
+      border-bottom: 3px solid #2e7d32;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .navbar-brand {
+      font-size: 24px;
+      font-weight: 700;
+      color: #2e7d32;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .navbar-brand-icon {
+      font-size: 28px;
+    }
+
+    .navbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #212121;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .dashboard-header {
+      margin-bottom: 40px;
+    }
+
+    .dashboard-title h1 {
+      font-size: 2.2rem;
+      color: #2e7d32;
+      margin-bottom: 8px;
+    }
+
+    .dashboard-description {
+      font-size: 16px;
+      color: #757575;
+      max-width: 600px;
+    }
+
+    .main-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+
+    .ingredient-section {
+      grid-column: 1;
+    }
+
+    .preview-section {
+      grid-column: 2;
+    }
+
+    .section-card {
+      background: white;
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e0e0e0;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      color: #2e7d32;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e8f5e9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title-icon {
+      font-size: 24px;
+    }
+
+    .ingredients-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .ingredient-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      background: #fafafa;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+      animation: slideIn 300ms ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .ingredient-input {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .ingredient-input input {
+      padding: 10px 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: all 250ms;
+    }
+
+    .ingredient-input input:focus {
+      outline: none;
+      border-color: #2e7d32;
+      box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+    }
+
+    .remove-ingredient-btn {
+      padding: 8px 12px;
+      background: #ffebee;
+      color: #d32f2f;
+      border: 1px solid #ef9a9a;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 250ms;
+      font-size: 13px;
+    }
+
+    .remove-ingredient-btn:hover {
+      background: #ef9a9a;
+      color: white;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .action-buttons button {
+      flex: 1;
+      min-width: 140px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 300ms;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-add {
+      background: #2e7d32;
+      color: white;
+    }
+
+    .btn-add:hover {
+      background: #1b5e20;
+      box-shadow: 0 4px 12px rgba(46, 125, 50, 0.2);
+    }
+
+    .btn-generate {
+      background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+      color: white;
+    }
+
+    .btn-generate:hover {
+      box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .btn-download {
+      background: #1976d2;
+      color: white;
+      flex: 1;
+    }
+
+    .btn-download:hover {
+      background: #0d47a1;
+      box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+    }
+
+    .btn-download:disabled {
+      background: #bdbdbd;
+      cursor: not-allowed;
+    }
+
+    .preview-box {
+      background: linear-gradient(135deg, #f1f8f4 0%, #e8f5e9 100%);
+      border: 2px solid #4caf50;
+      border-radius: 12px;
+      padding: 24px;
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .preview-content {
+      width: 100%;
+    }
+
+    .preview-empty {
+      color: #757575;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .preview-empty-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .nutrition-label {
+      background: white;
+      border: 2px solid #212121;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .nutrition-label h3 {
+      border-bottom: 2px solid #2e7d32;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      font-size: 1.2rem;
+      color: #2e7d32;
+    }
+
+    .nutrition-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #e0e0e0;
+      font-size: 14px;
+    }
+
+    .nutrition-item:last-child {
+      border-bottom: none;
+    }
+
+    .alert {
+      margin-bottom: 20px;
+      padding: 16px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .alert-error {
+      background: rgba(229, 57, 53, 0.1);
+      color: #d32f2f;
+      border-left: 4px solid #d32f2f;
+    }
+
+    .alert-success {
+      background: rgba(67, 160, 71, 0.1);
+      color: #2e7d32;
+      border-left: 4px solid #43a047;
+    }
+
+    @media (max-width: 1024px) {
+      .main-content {
+        grid-template-columns: 1fr;
+      }
+
+      .ingredient-section {
+        grid-column: 1;
+      }
+
+      .preview-section {
+        grid-column: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar-inner {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .dashboard-title h1 {
+        font-size: 1.6rem;
+      }
+
+      .section-card {
+        padding: 20px;
+      }
+
+      .ingredient-input {
+        grid-template-columns: 1fr;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .action-buttons button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="#" class="navbar-brand">
+          <span class="navbar-brand-icon">🥗</span>
+          <span>NutriLabel Pro</span>
+        </a>
+        <div class="navbar-actions">
+          <div class="user-dropdown">
+            <button class="user-dropdown-toggle" onclick="toggleUserMenu()">
+              <div class="user-avatar-mini" id="userAvatarMini">A</div>
+              <span id="usernameDisplayMini">Admin</span>
+              <span style="font-size: 18px; margin-left: 4px;">▼</span>
+            </button>
+            <div class="user-dropdown-menu" id="userDropdownMenu">
+              <div class="dropdown-account-header">
+                <h3>👤 Account</h3>
+              </div>
+              <button class="dropdown-item" onclick="goToProfile()">
+                <span class="dropdown-icon">👤</span>
+                <span class="dropdown-label">My Profile</span>
+              </button>
+              <button class="dropdown-item" onclick="goToSettings()">
+                <span class="dropdown-icon">⚙️</span>
+                <span class="dropdown-label">Settings</span>
+              </button>
+              <button class="dropdown-item" onclick="switchAccount()">
+                <span class="dropdown-icon">🔄</span>
+                <span class="dropdown-label">Switch Account</span>
+              </button>
+              <button class="dropdown-item logout" onclick="logout()">
+                <span class="dropdown-icon">🚪</span>
+                <span class="dropdown-label">Logout</span>
+              </button>
+            </div>
+          </div>
+          <button class="logout-quick-btn" onclick="logout()" title="Quick Logout">
+            <span>🚪</span>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard Header -->
+  <div class="container">
+    <div class="dashboard-header">
+      <div class="dashboard-title">
+        <h1>Nutrition Label Generator</h1>
+        <p class="dashboard-description">Create professional nutrition labels by adding ingredients. Our system will calculate and generate accurate nutrition information.</p>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Ingredient Section -->
+      <div class="ingredient-section">
+        <div class="section-card">
+          <div class="section-title">
+            <span class="section-title-icon">🥘</span>
+            <span>Add Ingredients</span>
+          </div>
+
+          <div class="alert alert-success" id="successMessage" style="display: none;"></div>
+          <div class="alert alert-error" id="errorMessage" style="display: none;"></div>
+
+          <div class="ingredients-list" id="ingredientsList"></div>
+
+          <div class="action-buttons">
+            <button class="btn-add" onclick="addIngredient()">+ Add Ingredient</button>
+            <button class="btn-generate" onclick="generateNutrition()">📊 Generate Label</button>
+          </div>
+
+          <button class="btn-download" id="downloadBtn" onclick="downloadLabel()" disabled>
+            ⬇️ Download PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Preview Section -->
+      <div class="preview-section">
+        <div class="section-card">
+          <div class="section-title">
+            <span class="section-title-icon">📋</span>
+            <span>Nutrition Preview</span>
+          </div>
+
+          <div class="preview-box">
+            <div class="preview-content">
+              <div id="previewContent" class="preview-empty">
+                <div class="preview-empty-icon">📋</div>
+                <p>Add ingredients and click "Generate Label" to see the nutrition information here</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ingredient Datalist -->
+  <datalist id="ingredientList">
+    <option value="Rice">
+    <option value="Milk">
+    <option value="Sugar">
+    <option value="Butter">
+    <option value="Salt">
+    <option value="Wheat Flour">
+    <option value="Oil">
+    <option value="Eggs">
+    <option value="Cheese">
+    <option value="Bread">
+    <option value="Chicken">
+    <option value="Beef">
+    <option value="Apple">
+    <option value="Banana">
+    <option value="Carrot">
+  </datalist>
+
+  <!-- Account Switching Modal -->
+  <div id="accountSwitchModal" class="account-switch-modal">
+    <div class="account-switch-overlay" onclick="closeAccountModal()"></div>
+    <div class="account-switch-container">
+      <button class="modal-close" onclick="closeAccountModal()">✕</button>
+      
+      <div class="modal-header">
+        <h2>🔐 Switch Account</h2>
+        <p>Select an account or login to continue</p>
+      </div>
+
+      <div class="modal-content">
+        <!-- Available Accounts -->
+        <div class="accounts-section">
+          <h3>📋 Your Accounts</h3>
+          <div id="accountsList" class="accounts-list">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="modal-divider"></div>
+
+        <!-- Login Section -->
+        <div class="login-section">
+          <h3>🔑 Quick Login</h3>
+          <input type="text" id="quickLoginUsername" class="login-input" placeholder="Username">
+          <input type="password" id="quickLoginPassword" class="login-input" placeholder="Password">
+          <button class="btn btn-primary" style="width: 100%; margin-top: 12px;" onclick="quickLogin()">
+            Login
+          </button>
+          <p class="demo-hint">💡 Demo: admin / 1234</p>
+        </div>
+
+        <!-- Create New Account -->
+        <div class="modal-divider"></div>
+        <button class="btn btn-secondary" style="width: 100%;" onclick="toggleCreateAccountForm()">
+          ➕ Create New Account
+        </button>
+        <div id="createAccountForm" class="create-account-form" style="display: none; margin-top: 16px;">
+          <input type="text" id="newUsername" class="login-input" placeholder="New Username">
+          <input type="password" id="newPassword" class="login-input" placeholder="Password">
+          <button class="btn btn-success" style="width: 100%; margin-top: 8px;" onclick="createNewAccount()">
+            Create Account
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
